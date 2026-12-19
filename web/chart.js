@@ -27,7 +27,8 @@ const $=id=>document.getElementById(id),f=$('f');let data;let previewYear;const 
  $('kcnxt').textContent=['From '+z.from_sign+' at age '+num(z.at_year).toFixed(5)+' daśā years',
  ...Object.entries(z.options).map(([name,v])=>(name===r.continuation?'✓ ':'')+name+' · '+v.first+' → '+v.second+' · '+v.entry+' · pāda '+v.pada),
  'Each option starts from the current row. The check marks the selected rule.'].join('\n');
- $('kcfine').textContent=['Model intervals only. BPHS 51.1–5 and 61–63 do not establish sign-specific outcomes for these levels.',...h.subperiods.map(v=>v.level+' · '+v.sign+' · slot '+v.slot+' · age '+num(v.start).toFixed(8)+' to '+num(v.end).toFixed(8))].join('\n');
+ $('kcorder').textContent=minorOrder(r);
+ $('kcfine').textContent=['Timing only. BPHS 61.1 supports proportional division. Chapters 62–63 give planetary examples. Repeating the nine signs at these depths is a model choice.',...h.subperiods.map(v=>v.level+' · '+v.sign+' · slot '+v.slot+' · age '+num(v.start).toFixed(8)+' to '+num(v.end).toFixed(8))].join('\n');
  const read=[t.basis+' · '+t.division+' · slot '+t.slot];
  if(!r.savya)read.push('Corresponding direct entries are shown for comparison. Their effects on the reverse wheel remain open.');
  for(const k of [49,65,64]){const x=t['ch'+k];read.push('BPHS '+k+'.'+x[0]+' · '+(x[1]||'Unassigned'))}
@@ -54,3 +55,13 @@ function balanceInput(){
  return {kala_balance:{method:$('kcb').value,elapsed,total}}
 }
 async function run(){let id=++ticket,date=f.selected.value;busy();try{$('engineStatus').textContent='Calculating on this device… The first run may take a few seconds.';let v=await localChart({...injectedInputs(f),...balanceInput(),overview:true,bphs_integrated:true});if(id!==ticket)return;$('engineStatus').textContent='Calculated on this device · 0.53';showKC(v.kalachakra,date);data=v;let y=data.life_year;previewYear=y;$('slider').value=y;$('yr').textContent=y;draw();renderPersonal(date);$('err').textContent=''}catch(e){if(id!==ticket)return;$('engineStatus').textContent='Calculation stopped';data=null;$('kccompare').hidden=true;$('kcgrid').replaceChildren();$('kcdate').textContent='';$('kcread').textContent=e.message;$('err').textContent=e.message;showError(e.message)}}$('export').onclick=()=>{if(!data)return;let u=URL.createObjectURL(new Blob([JSON.stringify({...data,natal_preview_year:previewYear},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='sudarshana-result.json';a.click();URL.revokeObjectURL(u)};f.onsubmit=e=>{e.preventDefault();run()};$('mode').onchange=$('display').onchange=draw;$('slider').oninput=()=>{previewYear=Number($('slider').value);$('yr').textContent=previewYear;draw()};$('sync').onclick=()=>{let b=f.birth.value,y=Number(b.slice(0,4))+Number($('slider').value)-1,rest=b.slice(4);if(rest.startsWith('-02-29')&&!(y%4===0&&(y%100!==0||y%400===0)))rest=rest.replace('-02-29','-03-01');f.selected.value=y+rest;run()};
+
+function minorOrder(r) {
+  // The packed row is 36 bits. Ordinary JS bit shifts discard the last sign.
+  const order = Array.from({length:9}, (_, offset) => {
+    const slot = (r.index + offset) % 9;
+    const sign = Math.floor(Number(r.row_bits) / 16 ** slot) % 16;
+    return signs[sign] + (slot === r.minor_index ? ' (active)' : '');
+  });
+  return order.join(' → ') + '. Row total: ' + r.row_years + ' years.';
+}

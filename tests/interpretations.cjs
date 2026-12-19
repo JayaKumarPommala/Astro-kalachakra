@@ -44,3 +44,19 @@ assert.equal(rule(2,11).kind,'support')
 houses[9].occupants=['Jupiter'];houses[11].occupants=['Jupiter']
 assert.equal(rule(3,12).kind,'support')
 console.log('Passed 108 period combinations, 48 annual count cases and placement checks.')
+
+const chartText=fs.readFileSync('web/chart.js','utf8')
+const minorOrder=Function('signs',chartText.slice(chartText.indexOf('function minorOrder('))+';return minorOrder')(signs)
+const rows=fs.readFileSync('docs/padas.csv','utf8').trim().split(/\r?\n/).slice(1)
+assert.equal(rows.length,108)
+for(const line of rows){
+ const fields=line.split(','), names=fields.slice(3,12)
+ const row_bits=names.reduce((value,name,i)=>value+signs.indexOf(name)*16**i,0)
+ for(let index=0;index<9;index++){
+  const minor_index=(index+1)%9
+  const order=names.map((name,i)=>name+(i===minor_index?' (active)':''))
+  const expected=order.slice(index).concat(order.slice(0,index)).join(' → ')
+  assert.equal(minorOrder({index,minor_index,row_bits,row_years:fields[12]}),expected+'. Row total: '+fields[12]+' years.')
+ }
+}
+console.log('Passed 972 Antardaśā displays, including repeated signs.')

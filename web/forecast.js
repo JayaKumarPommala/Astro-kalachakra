@@ -65,7 +65,7 @@ function buildForecast(d){
  const rel=ev.relation
  const minor=rel==='friend'?'The friendship rule favours this subperiod, even with a generally adverse ruler.':rel==='enemy'?'The friendship rule weighs against this subperiod, even with a generally favourable ruler.':(rel==='same'?'Both periods have the same ruler.':'The shorter period’s ruler is neutral toward the longer period’s ruler.')+' The friendship rule gives no separate forecast here.'
  const minorWhy=k.minor[0]+' is ruled by '+ev.minor_lord+'. The engine checks '+ev.minor_lord+' toward '+k.lord+' ('+rel+'). Following Santhanam, the relationship is read from the shorter ruler toward the longer one. Natural friendship alone is a model choice.'+(!k.savya?' This is a reverse sequence. Direct sequence examples have been withheld.':'')
- const minorRefs=source(64,'56–58','सुहृदोऽन्तर्दशा','A friendly ruler favours the subperiod. A hostile one can obstruct it.')+source(3,'55–57','सुहृदो','Natural friendship is distinct from temporary or combined friendship.')+source(46,'91–93','द्विशत्या','These verses describe the starting balance. The nine-sign subperiod example is discussed in the source review.')
+ const minorRefs=source(64,'56–58','सुहृदोऽन्तर्दशा','A friendly ruler favours the subperiod. A hostile one can obstruct it.')+source(3,'55–57','सुहृदो','Natural friendship is distinct from temporary or combined friendship.')+source(51,'1–2','आदावन्तर्दशा पाकपतेस्तत्क्रमतोऽपराः','The period ruler comes first. Returning to the first sign of the same row is the app’s interpretation.')
  return {annual,annualWhy,annualRefs,majorKind,major,majorWhy,majorRefs,minor,minorWhy,minorRefs,h,q,rows}
 }
 function forecast(date){
