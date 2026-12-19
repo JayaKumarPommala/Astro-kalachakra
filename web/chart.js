@@ -28,7 +28,7 @@ const $=id=>document.getElementById(id),f=$('f');let data;let previewYear;const 
  ...Object.entries(z.options).map(([name,v])=>(name===r.continuation?'✓ ':'')+name+' · '+v.first+' → '+v.second+' · '+v.entry+' · pāda '+v.pada),
  'Each option starts from the current row. The check marks the selected rule.'].join('\n');
  $('kcorder').textContent=minorOrder(r);
- $('kcfine').textContent=['Timing only. BPHS 61.1 supports proportional division. Chapters 62–63 give planetary examples. Repeating the nine signs at these depths is a model choice.',...h.subperiods.map(v=>v.level+' · '+v.sign+' · slot '+v.slot+' · age '+num(v.start).toFixed(8)+' to '+num(v.end).toFixed(8))].join('\n');
+ $('kcfine').textContent=['Timing only. Jātaka Pārijāta 17.109–110 supports proportional timing through Sūkṣma. The nested sign order and the Prāṇa extension remain model choices.',...h.subperiods.map(v=>v.level+' · '+v.sign+' · slot '+v.slot+' · age '+num(v.start).toFixed(8)+' to '+num(v.end).toFixed(8))].join('\n');
  const read=[t.basis+' · '+t.division+' · slot '+t.slot];
  if(!r.savya)read.push('Corresponding direct entries are shown for comparison. Their effects on the reverse wheel remain open.');
  for(const k of [49,65,64]){const x=t['ch'+k];read.push('BPHS '+k+'.'+x[0]+' · '+(x[1]||'Unassigned'))}
